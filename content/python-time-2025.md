@@ -1,6 +1,6 @@
 Title: Python Time 2025
 Date: 2025-05-11 20:20
-Modified: 2026-01-04 10:11
+Modified: 2026-12-05 16:54
 Author: Eric
 Category: How It Works
 Slug: python-time-2025
@@ -41,6 +41,23 @@ datetime.now().astimezone()
 
 ```
 datetime.datetime(2025, 1, 28, 16, 6, 8, 979640, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=61200), 'MST'))
+```
+
+Unless you're going to use the result to do time math that could cross a
+daylight saving time boundary, because the resulting timezone offset doesn't
+include DST information. In that case use an explicit timezone (see the next
+section) or install the third-party [tzlocal](https://pypi.org/project/tzlocal/)
+package and use that:
+
+```python
+from datetime import datetime
+from tzlocal import get_localzone  # third-party package
+
+datetime.now(get_localzone())
+```
+
+```
+datetime.datetime(2026, 12, 5, 17, 8, 15, 718881, tzinfo=zoneinfo.ZoneInfo(key='America/Denver'))
 ```
 
 ## Get the current time in some other time zone
